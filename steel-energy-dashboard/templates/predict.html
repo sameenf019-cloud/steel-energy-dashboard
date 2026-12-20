@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Predict · Steel Energy Dashboard{% endblock %}
+{% block content %}
+  <h1>Get a Prediction</h1>
+  <p class="subtitle">
+    Enter a reading and a date/time — the model derives hour, day of week,
+    month, weekend flag, and power-factor ratio automatically.
+  </p>
+
+  <form method="POST" class="predict-form">
+    <label>
+      Date &amp; time
+      <input type="datetime-local" name="datetime" required
+             value="{{ form_values.get('datetime', '') }}">
+    </label>
+
+    <label>
+      Load type
+      <select name="load_type" required>
+        {% for lt in load_types %}
+          <option value="{{ lt }}" {% if form_values.get('load_type') == lt %}selected{% endif %}>
+            {{ lt.replace('_', ' ') }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>
+      Lagging current reactive power (kVarh)
+      <input type="number" step="any" name="lagging_kvarh" required
+             value="{{ form_values.get('lagging_kvarh', '') }}">
+    </label>
+
+    <label>
+      Leading current reactive power (kVarh)
+      <input type="number" step="any" name="leading_kvarh" required
+             value="{{ form_values.get('leading_kvarh', '') }}">
+    </label>
+
+    <label>
+      Lagging current power factor (0–100)
+      <input type="number" step="any" name="lagging_pf" required
+             value="{{ form_values.get('lagging_pf', '') }}">
+    </label>
+
+    <label>
+      Leading current power factor (0–100)
+      <input type="number" step="any" name="leading_pf" required
+             value="{{ form_values.get('leading_pf', '') }}">
+    </label>
+
+    <button type="submit" class="btn">Predict Usage (kWh)</button>
+  </form>
+
+  {% if prediction is not none %}
+    <div class="result result-success">
+      Predicted energy usage: <strong>{{ prediction }} kWh</strong>
+    </div>
+  {% endif %}
+
+  {% if error %}
+    <div class="result result-error">
+      Couldn't compute a prediction: {{ error }}
+    </div>
+  {% endif %}
+{% endblock %}

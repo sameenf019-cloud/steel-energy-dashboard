@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Home · Steel Energy Dashboard{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h1>Steel Industry Energy Consumption</h1>
+    <p>
+      A Random Forest model trained on 15-minute energy readings from a
+      smart small-scale steel plant predicts <strong>Usage_kWh</strong>
+      from live load and power-factor readings.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('dashboard') }}">View Dashboard</a>
+      <a class="btn btn-secondary" href="{{ url_for('predict') }}">Get a Prediction</a>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h3>Dataset</h3>
+      <p>35,040 rows — one year of 15-minute readings (UCI ML Repository, id 851).</p>
+    </div>
+    <div class="card">
+      <h3>Model</h3>
+      <p>Random Forest Regressor, selected by 5-fold cross-validated RMSE over 4 candidates.</p>
+    </div>
+    <div class="card">
+      <h3>Accuracy</h3>
+      <p>R² ≈ 0.999 on held-out test data — see the Dashboard for details.</p>
+    </div>
+  </section>
+{% endblock %}

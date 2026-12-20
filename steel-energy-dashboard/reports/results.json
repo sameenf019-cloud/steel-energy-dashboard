@@ -1,0 +1,142 @@
+{
+  "best_model_name": "Random Forest",
+  "baseline_results_all_models": {
+    "Linear Regression": {
+      "MAE": 5.6215,
+      "RMSE": 8.0126,
+      "R2": 0.9435,
+      "CV_RMSE_mean": 7.8948,
+      "fit_time_s": 0.06,
+      "inference_time_ms_per_row": 0.00112
+    },
+    "Ridge Regression": {
+      "MAE": 5.6172,
+      "RMSE": 8.0129,
+      "R2": 0.9435,
+      "CV_RMSE_mean": 7.8948,
+      "fit_time_s": 0.031,
+      "inference_time_ms_per_row": 0.00099
+    },
+    "Decision Tree": {
+      "MAE": 0.5119,
+      "RMSE": 1.2656,
+      "R2": 0.9986,
+      "CV_RMSE_mean": 1.4535,
+      "fit_time_s": 0.218,
+      "inference_time_ms_per_row": 0.00146
+    },
+    "Random Forest": {
+      "MAE": 0.3747,
+      "RMSE": 0.9094,
+      "R2": 0.9993,
+      "CV_RMSE_mean": 1.042,
+      "fit_time_s": 4.325,
+      "inference_time_ms_per_row": 0.00826
+    }
+  },
+  "baseline_best": {
+    "MAE": 0.3747,
+    "RMSE": 0.9094,
+    "R2": 0.9993,
+    "CV_RMSE_mean": 1.042,
+    "fit_time_s": 4.325,
+    "inference_time_ms_per_row": 0.00826
+  },
+  "n_features_total": 19,
+  "n_components_95": 11,
+  "explained_variance_ratio": [
+    0.2476,
+    0.165,
+    0.0839,
+    0.0654,
+    0.0616,
+    0.0615,
+    0.0614,
+    0.0613,
+    0.0563,
+    0.0522,
+    0.0397,
+    0.0257,
+    0.0156,
+    0.0024,
+    0.0004,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cumulative_variance": [
+    0.2476,
+    0.4126,
+    0.4965,
+    0.5619,
+    0.6235,
+    0.685,
+    0.7464,
+    0.8077,
+    0.864,
+    0.9162,
+    0.9559,
+    0.9816,
+    0.9972,
+    0.9996,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "pca_3": {
+    "n_components": 3,
+    "MAE": 4.4156,
+    "RMSE": 8.9575,
+    "R2": 0.9294,
+    "fit_time_s": 2.713,
+    "inference_time_ms_per_row": 0.00609
+  },
+  "pca_95": {
+    "n_components": 11,
+    "MAE": 2.7462,
+    "RMSE": 5.4295,
+    "R2": 0.9741,
+    "fit_time_s": 9.892,
+    "inference_time_ms_per_row": 0.00595
+  },
+  "feature_columns": [
+    "Lagging_Current_Reactive.Power_kVarh",
+    "Leading_Current_Reactive_Power_kVarh",
+    "Lagging_Current_Power_Factor",
+    "Leading_Current_Power_Factor",
+    "Power_Factor_Ratio",
+    "NSM",
+    "hour",
+    "month",
+    "is_weekend",
+    "Load_Type",
+    "day_of_week"
+  ],
+  "numeric_features": [
+    "Lagging_Current_Reactive.Power_kVarh",
+    "Leading_Current_Reactive_Power_kVarh",
+    "Lagging_Current_Power_Factor",
+    "Leading_Current_Power_Factor",
+    "Power_Factor_Ratio",
+    "NSM",
+    "hour",
+    "month",
+    "is_weekend"
+  ],
+  "categorical_features": [
+    "Load_Type",
+    "day_of_week"
+  ],
+  "dropped_columns": [
+    "date",
+    "WeekStatus",
+    "CO2(tCO2)"
+  ],
+  "leakage_check": {
+    "CO2(tCO2)_corr_with_target": 0.9882,
+    "reason": "CO2(tCO2) is computed directly from energy burned in this plant, so it is a near-perfect proxy for Usage_kWh and was dropped as leakage."
+  }
+}

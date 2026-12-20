@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Steel Energy Dashboard{% endblock %}
+{% block content %}
+  <h1>Data Insights</h1>
+  <p class="subtitle">Key patterns from one year of plant energy data.</p>
+
+  <div class="viz-grid">
+    <figure>
+      <img src="{{ url_for('static', filename='energy_by_hour.png') }}" alt="Average energy usage by hour of day">
+      <figcaption>Average usage climbs sharply during working hours and drops overnight.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="{{ url_for('static', filename='energy_by_load_type.png') }}" alt="Average energy usage by load type">
+      <figcaption>Maximum Load periods consume far more energy than Light Load periods.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="{{ url_for('static', filename='correlation_heatmap.png') }}" alt="Feature correlation heatmap">
+      <figcaption>Correlation between the numeric features used by the model.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Dimensionality Reduction (PCA)</h2>
+  <div class="viz-grid">
+    <figure>
+      <img src="{{ url_for('static', filename='scree_plot.png') }}" alt="PCA scree plot">
+      <figcaption>Scree plot — explained variance per principal component.</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ url_for('static', filename='cumulative_variance.png') }}" alt="Cumulative explained variance">
+      <figcaption>Cumulative variance — 11 of 19 components reach 95%.</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ url_for('static', filename='pca_loading_heatmap.png') }}" alt="PCA loading heatmap">
+      <figcaption>Which original features load most onto the first 3 components.</figcaption>
+    </figure>
+  </div>
+  <p class="note">
+    Full analysis and the accuracy trade-offs of reducing to 3 or 11
+    components are in <code>notebooks/pca.ipynb</code> and
+    <code>reports/dimensionality_reduction_report.md</code>.
+  </p>
+{% endblock %}
